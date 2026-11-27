@@ -1,13 +1,24 @@
 <?php
-define('DB_SERVER',   'sql305.infinityfree.com');
-define('DB_USERNAME', 'if0_38224917');
-define('DB_PASSWORD', 'IvqeMXNlKiiaEY');
-define('DB_NAME',     'if0_38224917_sscwebsite');
+$required = ["DB_SERVER", "DB_USERNAME", "DB_PASSWORD", "DB_NAME"];
+$config = [];
+foreach ($required as $key) {
+    $value = getenv($key);
+    if ($value === false || $value === "") {
+        http_response_code(503);
+        echo "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><title>Service Unavailable</title></head>"
+            . "<body style=\"font-family:sans-serif;text-align:center;padding:60px\">"
+            . "<h2>Database configuration is unavailable.</h2>"
+            . "<p>Please try again later.</p>"
+            . "</body></html>";
+        exit;
+    }
+    $config[$key] = $value;
+}
 
-//define('DB_SERVER',   'localhost');
-//define('DB_USERNAME', 'root');
-//define('DB_PASSWORD', 'root');
-//define('DB_NAME',     'sscwebsite');
+define("DB_SERVER", $config["DB_SERVER"]);
+define("DB_USERNAME", $config["DB_USERNAME"]);
+define("DB_PASSWORD", $config["DB_PASSWORD"]);
+define("DB_NAME", $config["DB_NAME"]);
 
 $conn = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
